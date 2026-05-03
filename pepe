@@ -1,0 +1,89 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+-- Crear ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+-- Frame principal
+local LoadScreen = Instance.new("Frame")
+LoadScreen.Parent = ScreenGui
+LoadScreen.AnchorPoint = Vector2.new(0.5,0.5)
+LoadScreen.Position = UDim2.new(0.5,0,0.5,0)
+LoadScreen.Size = UDim2.new(0,300,0,120)
+LoadScreen.BackgroundColor3 = Color3.fromRGB(15,15,20)
+LoadScreen.BackgroundTransparency = 0.1
+LoadScreen.BorderSizePixel = 0
+
+local LoadCorner = Instance.new("UICorner", LoadScreen)
+LoadCorner.CornerRadius = UDim.new(0,16)
+
+-- Texto de carga
+local LoadText = Instance.new("TextLabel")
+LoadText.Parent = LoadScreen
+LoadText.AnchorPoint = Vector2.new(0.5,0)
+LoadText.Position = UDim2.new(0.5,0,0,15)
+LoadText.Size = UDim2.new(0,260,0,25)
+LoadText.BackgroundTransparency = 1
+LoadText.Text = "LOADING..."
+LoadText.TextColor3 = Color3.fromRGB(255,255,255)
+LoadText.Font = Enum.Font.ArialBold
+LoadText.TextScaled = true
+
+-- Barra fondo
+local LoadBarBg = Instance.new("Frame")
+LoadBarBg.Parent = LoadScreen
+LoadBarBg.AnchorPoint = Vector2.new(0.5,0.5)
+LoadBarBg.Position = UDim2.new(0.5,0,0.5,0)
+LoadBarBg.Size = UDim2.new(0,230,0,6)
+LoadBarBg.BackgroundColor3 = Color3.fromRGB(40,40,45)
+LoadBarBg.BorderSizePixel = 0
+
+local ProgressCorner = Instance.new("UICorner", LoadBarBg)
+ProgressCorner.CornerRadius = UDim.new(1,0)
+
+-- Barra progreso
+local LoadBar = Instance.new("Frame")
+LoadBar.Parent = LoadBarBg
+LoadBar.Size = UDim2.new(0,0,1,0)
+LoadBar.BackgroundColor3 = Color3.fromRGB(255,100,150)
+LoadBar.BorderSizePixel = 0
+
+Instance.new("UICorner", LoadBar).CornerRadius = UDim.new(1,0)
+
+-- Texto porcentaje
+local PercentText = Instance.new("TextLabel")
+PercentText.Parent = LoadScreen
+PercentText.AnchorPoint = Vector2.new(0.5,1)
+PercentText.Position = UDim2.new(0.5,0,1,-10)
+PercentText.Size = UDim2.new(0,100,0,18)
+PercentText.BackgroundTransparency = 1
+PercentText.Text = "0%"
+PercentText.TextColor3 = Color3.fromRGB(180,180,180)
+PercentText.Font = Enum.Font.ArialBold
+PercentText.TextScaled = true
+
+-- Animación (optimizada)
+local loadDuration = 70
+local startTime = tick()
+
+while true do
+    local elapsed = tick() - startTime
+    local progress = math.clamp(elapsed / loadDuration, 0, 1)
+    local percent = math.floor(progress * 100)
+
+    LoadBar.Size = UDim2.new(progress,0,1,0)
+    PercentText.Text = percent .. "%"
+
+    if progress >= 1 then break end
+
+    task.wait()
+end
+
+-- Finalizar
+task.wait(0.2)
+ScreenGui:Destroy()
